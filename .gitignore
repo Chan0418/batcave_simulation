@@ -1,0 +1,28 @@
+# IDE and generated build output
+.vs/
+/.vscode/
+build*/
+/out/
+/bin/
+/CMakeFiles/
+/CMakeCache.txt
+*.user
+*.suo
+*.pdb
+*.ilk
+*.exe
+*.obj
+*.tlog
+*.idb
+*.lastbuildstate
+*.log
+# Local external models and scene files (permissions unverified)
+/assets/models/*
+!/assets/models/.gitignore
+/assets/scenes/*
+!/assets/scenes/.gitkeep
+# Private recovery material
+/recovery/
+# OS files
+.DS_Store
+Thumbs.db

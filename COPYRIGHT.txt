@@ -1,0 +1,26 @@
+BATCAVE SIMULATION — COPYRIGHT AND LICENSING
+
+Original source and scene work
+Copyright belongs to the respective project contributors.
+No blanket software license is granted. Obtain contributor permission before
+redistributing shared source.
+
+Environment textures — CC0 1.0 Universal
+All textures under assets/textures/ are declared by the project contributor
+to be sourced under Creative Commons Zero (CC0 1.0 Universal), including
+wall, metal floor, tabletop, punching bag, crate and water textures and
+associated material maps. Individual source licenses were not independently
+verified. CC0 permits reuse, modification and redistribution without mandatory
+attribution, subject to any separate rights that may apply.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+External models and accompanying images
+Imported models and their associated material images under assets/models/
+are not covered by the above CC0 declaration. Their licenses are unverified.
+Batman and related characters and designs belong to their respective rights
+holders. This is an unofficial fan-inspired graphics simulation. Model assets are excluded
+from Git and must not be redistributed without appropriate permission.
+
+Third-party software
+Existing dependency licenses and copyright notices remain applicable.
+See include/libs/licenses/ and the license in the stb_image header.

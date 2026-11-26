@@ -1,0 +1,45 @@
+# Local runtime asset manifest
+
+Environment textures listed below are included. Copy the external model paths from your authorized local asset collection or original project ZIP into the repository root. Keep OBJ, MTL and referenced images together. The filenames below are the files supplied in the uploaded archive, not a guarantee that all referenced material images exist. See [local assets](local-assets.md) for known gaps.
+
+- `assets/models/batman/B-ACL_iOS_HERO_Bruce_Wayne_Batman_Arkham_City_Body_D.png`
+- `assets/models/batman/B-ACL_iOS_HERO_Bruce_Wayne_Batman_Arkham_City_Body_N.png`
+- `assets/models/batman/B-ACL_iOS_HERO_Bruce_Wayne_Batman_Arkham_City_Cape_D.png`
+- `assets/models/batman/B-ACL_iOS_HERO_Bruce_Wayne_Batman_Arkham_City_Cape_N.png`
+- `assets/models/batman/batman.mtl`
+- `assets/models/batman/batman.obj`
+- `assets/models/batmobile/batmobile.mtl`
+- `assets/models/batmobile/batmobile.obj`
+- `assets/models/batmobile/txtr2.vt_btas.png`
+- `assets/models/batmobile/txtr2.vt_btas_lm.png`
+- `assets/models/batmobile/txtr2.vt_btas_lm2.png`
+- `assets/models/batmobile/txtr2.vt_btas_s.png`
+- `assets/models/batmobile/txtr2.vt_btas_wheel.png`
+- `assets/models/batmobile/txtr2.vt_btas_wheel_n.png`
+- `assets/models/batmobile/txtr2.vt_btas_wheel_s.png`
+- `assets/models/computer/hackcomputer.mtl`
+- `assets/models/computer/hackcomputer.obj`
+- `assets/models/console/sci_fi_obj.mtl`
+- `assets/models/console/sci_fi_obj.obj`
+- `assets/textures/crate.jpg`
+- `assets/textures/crate_ao.png`
+- `assets/textures/crate_metalness.png`
+- `assets/textures/crate_normal.png`
+- `assets/textures/crate_roughness.png`
+- `assets/textures/metalfloor.jpg`
+- `assets/textures/metalfloor_ao.png`
+- `assets/textures/metalfloor_metalness.png`
+- `assets/textures/metalfloor_normal.png`
+- `assets/textures/metalfloor_roughness.png`
+- `assets/textures/punchingbag.jpg`
+- `assets/textures/punchingbag_normal.png`
+- `assets/textures/punchingbag_roughness.png`
+- `assets/textures/table.jpg`
+- `assets/textures/table_ao.png`
+- `assets/textures/table_normal.png`
+- `assets/textures/table_specular.png`
+- `assets/textures/wall.jpg`
+- `assets/textures/wall_ao.png`
+- `assets/textures/wall_normal.png`
+- `assets/textures/wall_roughness.png`
+- `assets/textures/water.jpg`

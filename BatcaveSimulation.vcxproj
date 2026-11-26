@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{76E63449-7392-40C9-8AC1-5DFCDF5F5663}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>BatcaveSimulation</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)build\$(Platform)\$(Configuration)\</IntDir>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+    <BatcaveDependencyRoot Condition="'$(BatcaveDependencyRoot)'==''">$(ProjectDir)include\libs</BatcaveDependencyRoot>
+    <BatcaveGlfwLibrary>glfw3.lib</BatcaveGlfwLibrary>
+    <BatcaveGlfwLibrary Condition="'$(Configuration)'=='Debug'">glfw3dll.lib</BatcaveGlfwLibrary>
+    <BatcaveLibraryDir>$(BatcaveDependencyRoot)\lib</BatcaveLibraryDir>
+    <BatcaveLibraryDir Condition="'$(Configuration)'=='Debug' And Exists('$(BatcaveDependencyRoot)\debug\lib\glfw3.lib')">$(BatcaveDependencyRoot)\debug\lib</BatcaveLibraryDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src\gameplay;$(ProjectDir)src\render;$(ProjectDir)src\assets;$(ProjectDir)src\app;$(ProjectDir)include;$(BatcaveDependencyRoot)\include;$(BatcaveDependencyRoot);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions Condition="'$(Configuration)'=='Debug'">GLFW_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalLibraryDirectories>$(BatcaveLibraryDir);$(BatcaveDependencyRoot);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glew32.lib;$(BatcaveGlfwLibrary);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\gameplay\cameraCollision.cpp" />
+    <ClCompile Include="src\render\geometry.cpp" />
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\app\batcaveApp.cpp" />
+    <ClCompile Include="src\assets\objLoader.cpp" />
+    <ClCompile Include="src\gameplay\octree.cpp" />
+    <ClCompile Include="src\gameplay\picking.cpp" />
+    <ClCompile Include="src\render\postProcess.cpp" />
+    <ClCompile Include="src\app\scene.cpp" />
+    <ClCompile Include="src\render\shader.cpp" />
+    <ClCompile Include="src\render\skyBox.cpp" />
+    <ClCompile Include="src\assets\texture.cpp" />
+    <ClCompile Include="src\render\ui.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\gameplay\cameraCollision.hpp" />
+    <ClInclude Include="src\render\geometry.hpp" />
+    <ClInclude Include="src\assets\objLoader.hpp" />
+    <ClInclude Include="src\gameplay\octree.hpp" />
+    <ClInclude Include="src\gameplay\picking.hpp" />
+    <ClInclude Include="src\render\postProcess.hpp" />
+    <ClInclude Include="src\app\batcaveApp.hpp" />
+    <ClInclude Include="src\app\scene.hpp" />
+    <ClInclude Include="src\render\shader.hpp" />
+    <ClInclude Include="src\render\skyBox.hpp" />
+    <ClInclude Include="src\assets\texture.hpp" />
+    <ClInclude Include="src\render\ui.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shaders\fragment.glsl" />
+    <None Include="shaders\quad.vert" />
+    <None Include="shaders\shadow_depth.glsl" />
+    <None Include="shaders\shadow_frag.glsl" />
+    <None Include="shaders\vertex.glsl" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopyGraphicsRuntime" AfterTargets="Build">
+    <Copy Condition="'$(Configuration)'=='Debug' And Exists('$(BatcaveDependencyRoot)\debug\bin\glew32.dll')" SourceFiles="$(BatcaveDependencyRoot)\debug\bin\glew32.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy Condition="('$(Configuration)'!='Debug' Or !Exists('$(BatcaveDependencyRoot)\debug\bin\glew32.dll')) And Exists('$(BatcaveDependencyRoot)\bin\glew32.dll')" SourceFiles="$(BatcaveDependencyRoot)\bin\glew32.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Copy Condition="'$(Configuration)'=='Debug' And Exists('$(BatcaveDependencyRoot)\bin\glfw3.dll')" SourceFiles="$(BatcaveDependencyRoot)\bin\glfw3.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
